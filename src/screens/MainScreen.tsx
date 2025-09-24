@@ -69,76 +69,65 @@ export const MainScreen: React.FC<MainScreenProps> = ({ navigation }) => {
                     e.id === event.id ? { ...e, isFavorite: !e.isFavorite } : e
                 )
             );
-        } catch () { }
-        const handleFavoritePress = async (event: Event) => {
-            try {
-                if (event.isFavorite) {
-                    await storageService.removeEventFromSchedule(event.id);
-                } else {
-                    await storageService.addEventToSchedule(event.id);
-                }
-
-                // Update local state
-                setEvents(prevEvents =>
-                    prevEvents.map(e =>
-                        e.id === event.id ? { ...e, isFavorite: !e.isFavorite } : e
-                    )
-                );
-            } catch (error) {
-                console.error('Error updating favorite:', error);
-            }
-
-        };
-        const handleSelectFestival = () => {
-            navigation.navigate('FestivalSelect');
-        };
-        const renderEvent = ({ item }: { item: Event }) => (
-            <EventCard
-                event={item}
-                onPress={() => handleEventPress(item)}
-                onFavorite={() => handleFavoritePress(item)}
-            />
-        );
-        if (!festival) {
-            return (
-                <SafeAreaView style={styles.container}>
-                    <EmptyState
-                        title="Welcome to Open Festival"
-                        subtitle="Select a festival to view events and create your schedule"
-                        actionText="Choose Festival"
-                        onAction={handleSelectFestival}
-                    />
-                </SafeAreaView>
-            );
+        } catch (error) {
+            console.error('Error updating favorite:', error);
         }
+    };
+
+    const handleSelectFestival = () => {
+        navigation.navigate('FestivalSelect');
+    };
+
+    const renderEvent = ({ item }: { item: Event }) => (
+        <EventCard
+            event={item}
+            onPress={() => handleEventPress(item)}
+            onFavorite={() => handleFavoritePress(item)}
+        />
+    );
+
+    if (!festival) {
         return (
             <SafeAreaView style={styles.container}>
-                <FlatList
-                    data={events}
-                    renderItem={renderEvent}
-                    keyExtractor={item => item.id}
-                    numColumns={2}
-                    contentContainerStyle={styles.listContent}
-                    refreshControl={
-                        <RefreshControl refreshing={loading} onRefresh={loadData} />
-                    }
-                    ListEmptyComponent={
-                        <EmptyState
-                            title="No Events"
-                            subtitle="This festival doesn't have any events yet"
-                            emoji="📅"
-                        />
-                    }
+                <EmptyState
+                    title="Welcome to Open Festival"
+                    subtitle="Select a festival to view events and create your schedule"
+                    actionText="Choose Festival"
+                    onAction={handleSelectFestival}
                 />
             </SafeAreaView>
         );
-    };
-    const styles = StyleSheet.create({
-        container: {
-            flex: 1,
-            backgroundColor: COLORS.background,
-        },
-        listContent: {
-            padding: SPACING.sm,
-        },
-    });
+    }
+
+    return (
+        <SafeAreaView style={styles.container}>
+            <FlatList
+                data={events}
+                renderItem={renderEvent}
+                keyExtractor={item => item.id}
+                numColumns={2}
+                contentContainerStyle={styles.listContent}
+                refreshControl={
+                    <RefreshControl refreshing={loading} onRefresh={loadData} />
+                }
+                ListEmptyComponent={
+                    <EmptyState
+                        title="No Events"
+                        subtitle="This festival doesn't have any events yet"
+                        emoji="📅"
+                    />
+                }
+            />
+        </SafeAreaView>
+    );
+};
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: COLORS.background,
+    },
+    listContent: {
+        padding: SPACING.sm,
+    },
+});

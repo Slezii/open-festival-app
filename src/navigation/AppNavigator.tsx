@@ -8,6 +8,7 @@ import { MainScreen } from '@/screens/MainScreen';
 import { FestivalSelectScreen } from '@/screens/FestivalSelectScreen';
 import { SettingsScreen } from '@/screens/SettingsScreen';
 import { EventDetailScreen } from '@/screens/EventDetailScreen';
+import { MyScheduleScreen } from '@/screens/MyScheduleScreen';
 
 import { COLORS } from '@/constants/theme';
 import { RootStackParamList } from '@/types';
